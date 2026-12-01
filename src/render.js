@@ -1,13 +1,13 @@
 class DisplayController {
     constructor(todoList) {
         this.todoList = todoList
-        const container = document.querySelector(".container");
+        const container = document.querySelector(".main-container");
         container.addEventListener("click", (e) => this.clickHandlerTodo(e));
     } 
     
 
     updateScreen() {
-        const container = document.querySelector(".container");
+        const container = document.querySelector(".main-container");
         container.textContent = "";
 
         for (const todo of this.todoList.todos) {
