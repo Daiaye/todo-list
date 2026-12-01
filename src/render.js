@@ -1,3 +1,5 @@
+import { createIcons, Pencil, Trash2 } from "lucide";
+
 class DisplayController {
     constructor(todoList) {
         this.todoList = todoList
@@ -43,6 +45,8 @@ class DisplayController {
             const todoElement = this.createTodoElement(todo)
             container.append(todoElement);
         }
+
+        createIcons({ icons: { Pencil, Trash2 } });
     }
 
     createTodoElement(todo) {
@@ -50,10 +54,11 @@ class DisplayController {
         todoContainer.dataset.id = todo.id;
         todoContainer.dataset.priority = todo.priority.toLowerCase();
 
-        const checkbox = document.createElement("button");
-        const checkboxText = todo.isCompleted() ? "completed" : "not completed";
-        checkbox.textContent = checkboxText;
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.checked = todo.isCompleted();
         checkbox.dataset.action = "toggle";
+        checkbox.classList.add("todo-checkbox");
 
         const todoTitle = document.createElement("div");
         todoTitle.classList.add("todo-title");
@@ -98,11 +103,13 @@ class DisplayController {
         todoDueDate.textContent = displayDate;
 
         const todoEdit = document.createElement("button");
-        todoEdit.textContent = "Edit"
+        todoEdit.innerHTML = '<i data-lucide="pencil"></i>';
+        todoEdit.classList.add("todo-icon-button");
         todoEdit.dataset.action = "edit";
 
         const todoDelete = document.createElement("button");
-        todoDelete.textContent = "Delete"
+        todoDelete.innerHTML = '<i data-lucide="trash-2"></i>';
+        todoDelete.classList.add("todo-icon-button");
         todoDelete.dataset.action = "delete";
 
         todoContainer.append(checkbox);
@@ -118,14 +125,14 @@ class DisplayController {
     }
 
     clickHandlerTodo(e) {
-        const button = e.target.closest("button[data-action]");
-        if (!button) return
+        const actionElement = e.target.closest("[data-action]");
+        if (!actionElement) return
 
-        const todoDiv = button.closest("[data-id]");
+        const todoDiv = actionElement.closest("[data-id]");
         const id = todoDiv.dataset.id;
         const todo = this.todoList.find(id);
         
-        switch (button.dataset.action) {
+        switch (actionElement.dataset.action) {
             case "toggle":
                 todo.toggle();
                 break;

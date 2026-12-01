@@ -101,9 +101,48 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
-  border: solid;
+  border: none;
   gap: 1rem;
-  max-width: 70vw;
+  width: 100%;
+  padding-left: 0.5rem;
+  margin: 0.5rem 0;
+}
+
+.todo[data-priority="high"] {
+  border-left: 4px solid red;
+}
+
+.todo[data-priority="normal"] {
+  border-left: 4px solid yellow;
+}
+
+.todo[data-priority="low"] {
+  border-left: 4px solid green;
+}
+
+.todo-checkbox {
+  width: 1rem;
+  height: 1rem;
+  flex: 0 0 auto;
+  accent-color: #159b91;
+  cursor: pointer;
+}
+
+.todo-details {
+  margin-left: auto;
+}
+
+.todo-icon-button {
+  padding: 0.25rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.todo-icon-button svg {
+  width: 1.1rem;
+  height: 1.1rem;
 }
 
 .todo-dialog::backdrop {
