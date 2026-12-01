@@ -3,6 +3,35 @@ class DisplayController {
         this.todoList = todoList
         const container = document.querySelector(".main-container");
         container.addEventListener("click", (e) => this.clickHandlerTodo(e));
+
+        const dialog = document.querySelector(".todo-dialog");
+        const form = document.querySelector(".todo-form");
+
+        document.querySelector(".add-button").addEventListener("click", () => {
+            dialog.showModal();
+        });
+
+        document.querySelector(".cancel-button").addEventListener("click", () => {
+            dialog.close();
+        });
+
+        form.addEventListener("submit", (e) => {
+            e.preventDefault();
+
+            const formData = new FormData(form);
+            this.todoList.add(
+                formData.get("title").trim(),
+                formData.get("description").trim(),
+                formData.get("dueDate"),
+                formData.get("priority")
+            );
+
+            form.reset();
+            dialog.close();
+            this.updateScreen();
+        })
+
+
     } 
     
 
@@ -19,21 +48,55 @@ class DisplayController {
     createTodoElement(todo) {
         const todoContainer = document.createElement("div");
         todoContainer.dataset.id = todo.id;
+        todoContainer.dataset.priority = todo.priority.toLowerCase();
 
         const checkbox = document.createElement("button");
-        const checkboxText = todo.isCompleted() ? "completed" : "not completed";
-        checkbox.textContent = checkboxText;
+        checkbox.classList.add("todo-checkbox");
+        checkbox.classList.toggle("is-completed", todo.isCompleted());
+        checkbox.setAttribute("aria-label", todo.isCompleted() ? "Mark incomplete" : "Mark complete");
         checkbox.dataset.action = "toggle";
 
         const todoTitle = document.createElement("div");
+        todoTitle.classList.add("todo-title");
         todoTitle.textContent = todo.title;
 
         const todoDescription = document.createElement("button");
         todoDescription.textContent = "Details"
+        todoDescription.classList.add("todo-details");
         todoDescription.dataset.action = "details";
 
         const todoDueDate = document.createElement("div");
-        todoDueDate.textContent = todo.dueDate
+        let displayDate = "";
+
+        if (todo.dueDate !== "") {
+            // Date input format "Year-Month-Day"
+            const parts = todo.dueDate.split("-");
+            const year = Number(parts[0]);
+            const month = Number(parts[1]);
+            const day = Number(parts[2]);
+
+            // JavaScript months start at 0, so subtract 1.
+            const date = new Date(year, month - 1, day);
+
+            const monthAndDay = new Intl.DateTimeFormat("en-US", {
+                month: "short",
+                day: "numeric"
+            }).format(date);
+
+            let suffix = "th";
+
+            // Most days get their ending from the last digit.
+            // 11th, 12th, 13th are the exceptions
+            if (day % 100 < 11 || day % 100 > 13) {
+                if (day % 10 === 1) suffix = "st";
+                if (day % 10 === 2) suffix = "nd";
+                if (day % 10 === 3) suffix = "rd";
+            }
+
+            displayDate = monthAndDay + suffix;
+        }
+
+        todoDueDate.textContent = displayDate;
 
         const todoEdit = document.createElement("button");
         todoEdit.textContent = "Edit"
