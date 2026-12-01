@@ -62,6 +62,9 @@ class DisplayController {
 
         const todoTitle = document.createElement("div");
         todoTitle.classList.add("todo-title");
+        if (todo.isCompleted()) {
+            todoTitle.classList.add("completed");
+        }
         todoTitle.textContent = todo.title;
 
         const todoDescription = document.createElement("button");
