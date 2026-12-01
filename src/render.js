@@ -51,9 +51,8 @@ class DisplayController {
         todoContainer.dataset.priority = todo.priority.toLowerCase();
 
         const checkbox = document.createElement("button");
-        checkbox.classList.add("todo-checkbox");
-        checkbox.classList.toggle("is-completed", todo.isCompleted());
-        checkbox.setAttribute("aria-label", todo.isCompleted() ? "Mark incomplete" : "Mark complete");
+        const checkboxText = todo.isCompleted() ? "completed" : "not completed";
+        checkbox.textContent = checkboxText;
         checkbox.dataset.action = "toggle";
 
         const todoTitle = document.createElement("div");
