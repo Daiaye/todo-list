@@ -45,6 +45,33 @@
                 </form>
             </dialog>
 
+            <dialog class="todo-details-dialog"></dialog>
+
+            <dialog class="todo-edit-dialog">
+                <form class="todo-edit-form">
+                    <h2>Edit a task</h2>
+
+                    <label>Title</label>
+                    <input name="title" required>
+
+                    <label>Description</label>
+                    <textarea name="description" rows="4"></textarea>
+
+                    <label>Due date</label>
+                    <input name="dueDate" type="date" required>
+
+                    <label>Priority</label>
+                    <select name="priority">
+                        <option>Low</option>
+                        <option selected>Normal</option>
+                        <option>High</option>
+                    </select>
+
+                    <button type="button" class="cancel-button">Cancel</button>
+                    <button type="submit">Confirm edit</button>
+                </form>
+            </dialog>
+
         </nav>
         <main class="main-container">
             <div>Task 1</div>

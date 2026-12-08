@@ -6,6 +6,12 @@ class DisplayController {
         this.container = document.querySelector(".main-container");
         this.dialog = document.querySelector(".todo-dialog");
         this.form = document.querySelector(".todo-form");
+        this.todoEditForm = document.querySelector(".todo-edit-form");
+        this.todoEditDialog = document.querySelector(".todo-edit-dialog");
+        this.todoDetailsDialog = document.querySelector(".todo-details-dialog");
+        this.editTodoID = null;
+        this.todoEditDialog.querySelector(".cancel-button").addEventListener("click", () => {
+            this.todoEditDialog.close()});
 
         this.bindEvents();
     }
@@ -27,6 +33,11 @@ class DisplayController {
             event.preventDefault();
             this.addTodoFromForm();
         });
+
+        this.todoEditForm.addEventListener("submit", (event) => {
+            event.preventDefault();
+            this.updateTodo();
+        })
     }
 
     updateScreen() {
@@ -49,6 +60,21 @@ class DisplayController {
 
         this.form.reset();
         this.dialog.close();
+        this.updateScreen();
+    }
+
+    updateTodo() {
+        const formData = new FormData(this.todoEditForm);
+
+        const todoToUpdate = this.todoList.find(this.editTodoID);
+        todoToUpdate.title = formData.get("title").trim();
+        todoToUpdate.description = formData.get("description").trim();
+        todoToUpdate.dueDate = formData.get("dueDate");
+        todoToUpdate.priority = formData.get("priority");
+
+
+        this.todoEditForm.reset();
+        this.todoEditDialog.close();
         this.updateScreen();
     }
 
@@ -159,10 +185,12 @@ class DisplayController {
                 todo.toggle();
                 break;
             case "details":
-                alert(todo.description);
+                this.todoDetailsDialog.showModal();
                 break;
             case "edit":
-                alert("edit pop up");
+                this.todoEditForm.elements.namedItem("priority").value = todo.priority;
+                this.todoEditDialog.showModal();
+                this.editTodoID = id;
                 break;
             case "delete":
                 this.todoList.delete(id);
