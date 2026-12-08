@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Todo List</title>
 </head>
 <body>
     <header class="app-header">
@@ -24,30 +24,21 @@
                 <form class="todo-form">
                     <h2>Add a task</h2>
 
-                    <label>
-                        Title
-                        <input name="title" required>
-                    </label>
+                    <label>Title</label>
+                    <input name="title" required>
 
-                    <label>
-                        Description
-                        <textarea name="description"></textarea>
-                    </label>
+                    <label>Description</label>
+                    <textarea name="description" rows="4"></textarea>
 
+                    <label>Due date</label>
+                    <input name="dueDate" type="date" required>
 
-                    <label>
-                        Due date
-                        <input name="dueDate" type=date required>
-                    </label>
-
-                    <label>
-                        Priority
-                        <select name="priority">
-                            <option>Low</option>
-                            <option selected>Normal</option>
-                            <option>High</option>
-                        </select>
-                    </label>
+                    <label>Priority</label>
+                    <select name="priority">
+                        <option>Low</option>
+                        <option selected>Normal</option>
+                        <option>High</option>
+                    </select>
 
                     <button type="button" class="cancel-button">Cancel</button>
                     <button type="submit">Add task</button>
