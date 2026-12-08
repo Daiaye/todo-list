@@ -9,7 +9,7 @@ class DisplayController {
         this.todoEditForm = document.querySelector(".todo-edit-form");
         this.todoEditDialog = document.querySelector(".todo-edit-dialog");
         this.todoDetailsDialog = document.querySelector(".todo-details-dialog");
-        this.editTodoID = null;
+        this.selectedTodoID = null;
         this.todoEditDialog.querySelector(".cancel-button").addEventListener("click", () => {
             this.todoEditDialog.close()});
 
@@ -66,7 +66,7 @@ class DisplayController {
     updateTodo() {
         const formData = new FormData(this.todoEditForm);
 
-        const todoToUpdate = this.todoList.find(this.editTodoID);
+        const todoToUpdate = this.todoList.find(this.selectedTodoID);
         todoToUpdate.title = formData.get("title").trim();
         todoToUpdate.description = formData.get("description").trim();
         todoToUpdate.dueDate = formData.get("dueDate");
@@ -167,6 +167,35 @@ class DisplayController {
         return `${monthAndDay}${suffix}`;
     }
 
+    displayTodoDetails() {
+        const todo = this.todoList.find(this.selectedTodoID);
+        if (!todo) return;
+
+        const div = document.createElement("div");
+        const h2 = document.createElement("h2");
+        h2.textContent = todo.title;
+
+        const priority = document.createElement("p");
+        priority.textContent = `Priority: ${todo.priority}`;
+
+        const dueDate = document.createElement("p");
+        dueDate.textContent = `Due date: ${this.formatDueDate(todo.dueDate)}`;
+
+        const details = document.createElement("p");
+        details.textContent = `Details: ${todo.description}`;
+
+        const closeButton = document.createElement("button");
+        closeButton.type = "button";
+        closeButton.textContent = "Close";
+        closeButton.classList.add("todo-details-close");
+        closeButton.addEventListener("click", () => {
+            this.todoDetailsDialog.close();
+        });
+
+        div.append(h2, priority, dueDate, details, closeButton);
+        this.todoDetailsDialog.replaceChildren(div);
+    }
+
     handleTodoClick(event) {
         if (!(event.target instanceof Element)) return;
 
@@ -177,6 +206,7 @@ class DisplayController {
         if (!todoDiv) return;
 
         const id = todoDiv.dataset.id;
+        this.selectedTodoID = id;
         const todo = this.todoList.find(id);
         if (!todo) return;
 
@@ -185,12 +215,12 @@ class DisplayController {
                 todo.toggle();
                 break;
             case "details":
+                this.displayTodoDetails();
                 this.todoDetailsDialog.showModal();
                 break;
             case "edit":
                 this.todoEditForm.elements.namedItem("priority").value = todo.priority;
                 this.todoEditDialog.showModal();
-                this.editTodoID = id;
                 break;
             case "delete":
                 this.todoList.delete(id);
