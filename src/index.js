@@ -6,14 +6,14 @@ const todoList = new TodoList();
 todoList.add(
     "apply for jobs",
     "get a job lil bro",
-    "2026-9-09",
+    "2026-09-09",
     "High",
 );
 
 todoList.add(
     "practice interviews",
     "prepare for interviews",
-    "2025-9-9",
+    "2025-09-09",
     "High",
 );
 

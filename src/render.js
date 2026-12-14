@@ -219,6 +219,9 @@ class DisplayController {
                 this.todoDetailsDialog.showModal();
                 break;
             case "edit":
+                this.todoEditForm.elements.namedItem("title").value = todo.title;
+                this.todoEditForm.elements.namedItem("description").value = todo.description;
+                this.todoEditForm.elements.namedItem("dueDate").value = todo.dueDate;
                 this.todoEditForm.elements.namedItem("priority").value = todo.priority;
                 this.todoEditDialog.showModal();
                 break;
