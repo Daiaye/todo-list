@@ -13,36 +13,51 @@
         <nav class="sidebar">
             <ul class="nav-links">
                 <li>Home <span class="home-count"></span></li>
-                <li>Today <span class="today-count"></span></li>
-                <li>Week <span class="week-count"></span></li>
+                <!-- <li>Today <span class="today-count"></span></li>
+                <li>Week <span class="week-count"></span></li> -->
                 <li>Projects</li>
                 <li>Notes</li>
             </ul>
             <button class="add-button" type="button">+</button>
 
-            <dialog class="todo-dialog">
-                <form class="todo-form">
-                    <h2>Add a task</h2>
+            <dialog class="todo-dialog create-dialog">
+                <header class="create-dialog__header">
+                    <h2>Create a new...</h2>
+                </header>
+                <div class="create-dialog__body">
+                    <nav class="create-dialog__sidebar">
+                        <ul class="create-dialog__nav-links">
+                            <li>To Do</li>
+                            <li>Project</li>
+                        </ul>
+                    </nav>
+                    <section class="create-dialog__content">
+                        <form class="todo-form">
+                            <h3>Add a task</h3>
 
-                    <label>Title</label>
-                    <input name="title" required>
+                            <label for="todo-title">Title</label>
+                            <input id="todo-title" name="title" required>
 
-                    <label>Description</label>
-                    <textarea name="description" rows="4"></textarea>
+                            <label for="todo-description">Description</label>
+                            <textarea id="todo-description" name="description" rows="4"></textarea>
 
-                    <label>Due date</label>
-                    <input name="dueDate" type="date" required>
+                            <label for="todo-due-date">Due date</label>
+                            <input id="todo-due-date" name="dueDate" type="date" required>
 
-                    <label>Priority</label>
-                    <select name="priority">
-                        <option>Low</option>
-                        <option selected>Normal</option>
-                        <option>High</option>
-                    </select>
+                            <label for="todo-priority">Priority</label>
+                            <select id="todo-priority" name="priority">
+                                <option>Low</option>
+                                <option selected>Normal</option>
+                                <option>High</option>
+                            </select>
 
-                    <button type="button" class="cancel-button">Cancel</button>
-                    <button type="submit">Add task</button>
-                </form>
+                            <div class="todo-form__actions">
+                                <button type="button" class="cancel-button">Cancel</button>
+                                <button type="submit">Add task</button>
+                            </div>
+                        </form>
+                    </section>
+                </div>
             </dialog>
 
             <dialog class="todo-details-dialog"></dialog>
