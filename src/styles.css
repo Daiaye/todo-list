@@ -83,6 +83,19 @@ body {
   padding-left: 0;
 }
 
+.project-list {
+  display: grid;
+  gap: 0.25rem;
+  margin-top: 0.4rem;
+  padding-left: 1rem;
+  border-left: 1px solid rgb(0 0 0 / 15%);
+  list-style: none;
+}
+
+.project-list li {
+  padding: 0.2rem 0.5rem;
+}
+
 .add-button {
   align-self: flex-start;
   border-radius: 50%;
@@ -187,13 +200,22 @@ body {
   list-style: none;
 }
 
-.create-dialog__nav-links li {
+.create-dialog__nav-button {
+  width: 100%;
   padding: 0.75rem 1rem;
+  border: 0;
   border-radius: 0.4rem;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
 }
 
-.create-dialog__nav-links li:first-child {
+.create-dialog__nav-button:hover,
+.create-dialog__nav-button.is-active {
   background-color: rgb(212, 228, 209);
+}
+
+.create-dialog__nav-button.is-active {
   font-weight: 600;
 }
 
@@ -202,24 +224,33 @@ body {
   overflow-y: auto;
 }
 
-.todo-form {
+.todo-form,
+.project-form {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
   min-height: 100%;
 }
 
-.todo-form h3 {
+.todo-form[hidden],
+.project-form[hidden] {
+  display: none;
+}
+
+.todo-form h3,
+.project-form h3 {
   margin-bottom: 0.25rem;
 }
 
-.todo-form label {
+.todo-form label,
+.project-form label {
   font-weight: 600;
 }
 
 .todo-form input,
 .todo-form textarea,
-.todo-form select {
+.todo-form select,
+.project-form input {
   width: 100%;
   padding: 0.55rem 0.7rem;
   border: 1px solid rgb(0 0 0 / 20%);
@@ -277,7 +308,7 @@ body {
     flex-direction: row;
   }
 
-  .create-dialog__nav-links li {
+  .create-dialog__nav-button {
     flex: 1;
     text-align: center;
   }

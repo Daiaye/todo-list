@@ -15,7 +15,10 @@
                 <li>Home <span class="home-count"></span></li>
                 <!-- <li>Today <span class="today-count"></span></li>
                 <li>Week <span class="week-count"></span></li> -->
-                <li>Projects</li>
+                <li>
+                    Projects
+                    <ul class="project-list"></ul>
+                </li>
                 <li>Notes</li>
             </ul>
             <button class="add-button" type="button">+</button>
@@ -27,8 +30,8 @@
                 <div class="create-dialog__body">
                     <nav class="create-dialog__sidebar">
                         <ul class="create-dialog__nav-links">
-                            <li>To Do</li>
-                            <li>Project</li>
+                            <li><button type="button" class="create-dialog__nav-button is-active" data-create-form="todo">To Do</button></li>
+                            <li><button type="button" class="create-dialog__nav-button" data-create-form="project">Project</button></li>
                         </ul>
                     </nav>
                     <section class="create-dialog__content">
@@ -54,6 +57,17 @@
                             <div class="todo-form__actions">
                                 <button type="button" class="cancel-button">Cancel</button>
                                 <button type="submit">Add task</button>
+                            </div>
+                        </form>
+                        <form class="project-form" hidden>
+                            <h3>Add a project</h3>
+
+                            <label for="project-title">Project name</label>
+                            <input id="project-title" name="title" required>
+
+                            <div class="todo-form__actions">
+                                <button type="button" class="cancel-button">Cancel</button>
+                                <button type="submit">Add project</button>
                             </div>
                         </form>
                     </section>

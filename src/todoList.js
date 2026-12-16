@@ -1,8 +1,10 @@
+import { Project } from "./project.js";
 import { Todo } from "./todo.js";
 
 class TodoList {
     constructor() {
         this.todos = [];
+        this.projects = [];
     }
 
     add(title, description, dueDate, priority) {
@@ -18,6 +20,12 @@ class TodoList {
 
     find(id) {
         return this.todos.find((todo) => todo.id === id);
+    }
+
+    createProject(title) {
+        const projectId = crypto.randomUUID();
+        const project = new Project(projectId, title);
+        this.projects.push(project);
     }
 }
 

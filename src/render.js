@@ -9,6 +9,9 @@ class DisplayController {
         this.todoEditForm = document.querySelector(".todo-edit-form");
         this.todoEditDialog = document.querySelector(".todo-edit-dialog");
         this.todoDetailsDialog = document.querySelector(".todo-details-dialog");
+        this.projectForm = document.querySelector(".project-form");
+        this.createFormNav = document.querySelector(".create-dialog__nav-links");
+        this.projectList = document.querySelector(".project-list");
         this.selectedTodoID = null;
         this.todoEditDialog.querySelector(".cancel-button").addEventListener("click", () => {
             this.todoEditDialog.close()});
@@ -21,12 +24,24 @@ class DisplayController {
             this.handleTodoClick(event);
         });
 
+        this.createFormNav.addEventListener("click", (event) => {
+            if (!(event.target instanceof Element)) return;
+
+            const button = event.target.closest("[data-create-form]");
+            if (!button) return;
+
+            this.showCreateForm(button.dataset.createForm);
+        });
+
         document.querySelector(".add-button").addEventListener("click", () => {
+            this.showCreateForm("todo");
             this.dialog.showModal();
         });
 
-        document.querySelector(".cancel-button").addEventListener("click", () => {
-            this.dialog.close();
+        this.dialog.querySelectorAll(".cancel-button").forEach((button) => {
+            button.addEventListener("click", () => {
+                this.dialog.close();
+            });
         });
 
         this.form.addEventListener("submit", (event) => {
@@ -37,7 +52,27 @@ class DisplayController {
         this.todoEditForm.addEventListener("submit", (event) => {
             event.preventDefault();
             this.updateTodo();
-        })
+        });
+
+        this.projectForm.addEventListener("submit", (event) => {
+            event.preventDefault();
+            this.addProjectFromForm();
+        });
+
+        const projectTitleInput = this.projectForm.elements.namedItem("title");
+        projectTitleInput.addEventListener("input", () => {
+            projectTitleInput.setCustomValidity("");
+        });
+    }
+
+    showCreateForm(type) {
+        const isTodoForm = type === "todo";
+        this.form.hidden = !isTodoForm;
+        this.projectForm.hidden = isTodoForm;
+
+        this.createFormNav.querySelectorAll("[data-create-form]").forEach((button) => {
+            button.classList.toggle("is-active", button.dataset.createForm === type);
+        });
     }
 
     updateScreen() {
@@ -46,6 +81,13 @@ class DisplayController {
         );
 
         createIcons({ icons: { Pencil, Trash2 } });
+        this.projectList.replaceChildren(
+            ...this.todoList.projects.map((project) => {
+                const projectElement = document.createElement("li");
+                projectElement.textContent = project.title;
+                return projectElement;
+            }),
+        );
     }
 
     addTodoFromForm() {
@@ -59,6 +101,18 @@ class DisplayController {
         );
 
         this.form.reset();
+        this.dialog.close();
+        this.updateScreen();
+    }
+
+    addProjectFromForm() {
+        const titleInput = this.projectForm.elements.namedItem("title");
+        const title = titleInput.value.trim();
+        titleInput.setCustomValidity(title ? "" : "Enter a project name.");
+        if (!this.projectForm.reportValidity()) return;
+
+        this.todoList.createProject(title);
+        this.projectForm.reset();
         this.dialog.close();
         this.updateScreen();
     }
